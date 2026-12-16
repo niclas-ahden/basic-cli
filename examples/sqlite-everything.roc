@@ -1,4 +1,4 @@
-## Shows SQLite queries, decoders, nullable values, transactions, and errors.
+## Run SQLite queries, decode nullable rows, use transactions, and handle errors.
 app [main!] { pf: platform "https://github.com/niclas-ahden/basic-cli/releases/download/0.32.0/3MnQnCrtfe6XS5qx58MnAGU6iWk8i1N24MYfoejcWeax.tar.zst" }
 
 import pf.OsStr
@@ -9,16 +9,15 @@ import pf.Sqlite.Decoder
 import pf.Sqlite.Query
 import pf.Path
 
-# Sql that was used to create the table:
+# SQL used to create the table:
 # CREATE TABLE todos (
 #     id INTEGER PRIMARY KEY AUTOINCREMENT,
 #     task TEXT NOT NULL,
 #     status TEXT NOT NULL,
 #     edited BOOLEAN
 # );
-# Note 1: the edited column is nullable, this is for demonstration purposes only.
-# We recommend using `NOT NULL` when possible.
-# Note 2: boolean is "fake" in sqlite https://www.sqlite.org/datatype3.html
+# Note 1: `edited` is nullable only to show `Decoder.nullable`; prefer `NOT NULL` when possible.
+# Note 2: SQLite stores booleans as integers (0 and 1): https://www.sqlite.org/datatype3.html
 
 main! : List(OsStr) => Try({}, _)
 main! = |_args| {
