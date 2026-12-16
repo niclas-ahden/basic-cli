@@ -485,7 +485,7 @@ pub fn release(handle: *mut u64, host: &RocHost) {
 /// handle allocation, and free ordinary memory otherwise.
 pub extern "C" fn dealloc(host: *mut RocHost, ptr: *mut c_void, alignment: usize) {
     if !destroy_if_resource(ptr) {
-        DefaultAllocators::roc_dealloc(host, ptr, alignment);
+        unsafe { DefaultAllocators::roc_dealloc(host, ptr, alignment) };
     }
 }
 
@@ -511,7 +511,7 @@ pub extern "C" fn realloc(
     alignment: usize,
 ) -> NonNull<c_void> {
     assert_not_resource(ptr);
-    DefaultAllocators::roc_realloc(host, ptr, new_length, alignment)
+    unsafe { DefaultAllocators::roc_realloc(host, ptr, new_length, alignment) }
 }
 
 fn assert_not_resource(ptr: *mut c_void) {
